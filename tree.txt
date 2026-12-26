@@ -1,0 +1,619 @@
+├───api
+├───assets
+│   ├───fonts
+│   │   ├───MobileFonts
+│   │   └───webFonts
+│   │       ├───css
+│   │       └───fonts
+│   │           ├───eot
+│   │           ├───ttf
+│   │           ├───woff
+│   │           └───woff2
+│   ├───icons
+│   │   ├───bankIcons
+│   │   │   └───new
+│   │   ├───bill
+│   │   ├───buyCredit
+│   │   ├───cars
+│   │   ├───cheque
+│   │   ├───core
+│   │   ├───getPhone
+│   │   ├───home
+│   │   ├───layout
+│   │   │   ├───navDown
+│   │   │   └───navTop
+│   │   ├───NewHome
+│   │   ├───police
+│   │   ├───scan
+│   │   ├───Transaction
+│   │   ├───umServices
+│   │   │   ├───card
+│   │   │   └───Loan
+│   │   └───wallet
+│   ├───images
+│   │   ├───auth
+│   │   ├───bankCardBg
+│   │   ├───bankService
+│   │   │   ├───createCustomer
+│   │   │   ├───deposit
+│   │   │   ├───facilities
+│   │   │   ├───Loan
+│   │   │   ├───pngMovaghat
+│   │   │   └───resultPage
+│   │   ├───cards
+│   │   │   └───navigators
+│   │   ├───home
+│   │   │   ├───ads
+│   │   │   ├───navitems
+│   │   │   └───settingIcons
+│   │   ├───icons
+│   │   ├───IDV
+│   │   ├───investment
+│   │   ├───omidino
+│   │   ├───police
+│   │   └───splash
+│   ├───locales
+│   │   ├───en
+│   │   └───fa
+│   ├───newImages
+│   ├───ReNew-Icon
+│   │   ├───charge
+│   │   ├───Home
+│   │   └───transactionResult
+│   └───shapes
+├───components
+│   ├───ActionButtons
+│   ├───adBanner
+│   ├───AddAccountDrawer
+│   ├───AddCard
+│   │   └───HomeAppBarDown
+│   ├───addPlate
+│   ├───allServices
+│   ├───AssetHoldingCard
+│   ├───BankCard
+│   ├───BankLogo
+│   ├───BankSelector
+│   ├───BankService
+│   ├───Bill
+│   │   ├───DeleteBill
+│   │   └───EditBill
+│   ├───BottomActions
+│   ├───BrowserCompatibilityModal
+│   ├───ButtomActionBar
+│   ├───Buttons
+│   ├───BuyPackages
+│   │   └───PreFactor
+│   ├───Card
+│   │   └───CardIssuance
+│   ├───CardColorSelection
+│   ├───CardInVoice
+│   ├───CardInVoiceFactor
+│   ├───CardItem
+│   ├───CardSwiper
+│   ├───ChooseCard
+│   ├───Collapse
+│   ├───container
+│   ├───CustomBadge
+│   ├───CustomCheckbox
+│   ├───CustomCircularProgress
+│   ├───CustomeCard
+│   ├───CustomFactor
+│   ├───customIcon
+│   ├───CustomModal
+│   ├───CustomModalStatus
+│   ├───CustomTab
+│   ├───CVV2Input
+│   ├───DarkCard
+│   ├───DeleteDrawer
+│   ├───DepositDrawer.jsx
+│   ├───DepositStatement
+│   ├───DetailRow
+│   ├───DetailsCard
+│   ├───Drawer
+│   ├───elements
+│   ├───EmptyData
+│   ├───EmptyData2
+│   ├───ErrorBoundary
+│   ├───FacilityListMain
+│   │   ├───FacilitySelector
+│   │   ├───MyFacility
+│   │   │   └───Controller
+│   │   └───OthersInstallment
+│   │       ├───Controller
+│   │       └───Drawers
+│   ├───ForceChangePass
+│   ├───Forms
+│   │   ├───AuthForm
+│   │   └───GenericChangeForm
+│   │       └───components
+│   ├───FullPageOtpDrawer
+│   ├───headerBar
+│   ├───hook-form
+│   ├───IconButtonSelector
+│   ├───iconInput
+│   ├───InfoBox
+│   ├───InfoCardGeneral
+│   ├───InfoList
+│   ├───InfoRow
+│   ├───Landscape
+│   ├───layouts
+│   │   ├───basic
+│   │   ├───home
+│   │   ├───userManagement
+│   │   │   └───main
+│   │   └───webView
+│   ├───Loading
+│   ├───LoanCard
+│   ├───loanes
+│   │   └───NeginLoan
+│   ├───logOutDrawer
+│   ├───messages
+│   ├───MobileDatePicker
+│   │   └───components
+│   ├───MobilePicker
+│   ├───modal
+│   ├───ModalDeletAvatar
+│   ├───ModalSelection
+│   ├───MonthYearInput
+│   ├───MpgPaymentDrawer
+│   ├───navigationBar
+│   ├───navigationBar2
+│   ├───NeginLoanReq
+│   │   ├───AddGuarantor
+│   │   ├───AddPromissory
+│   │   ├───checkAlivePerson
+│   │   ├───NewLoan
+│   │   │   └───LoanScore
+│   │   ├───paidInquiries
+│   │   ├───PostalCodeInquiry
+│   │   └───SignContract
+│   ├───NewHome
+│   │   ├───NewHomeModals
+│   │   ├───OmidCardDrawers
+│   │   ├───selectedAcountDrawers
+│   │   └───styles
+│   ├───NewUMService
+│   ├───Options
+│   ├───otpTimer
+│   ├───OtpTimerInput
+│   ├───PageTopTitle
+│   ├───Paper
+│   ├───PassWordModal
+│   ├───PaymentMethod
+│   ├───PayWithWalletDrawer
+│   ├───PeriodTabs
+│   ├───PoliceCounter
+│   │   ├───ActivePlateNumbers
+│   │   ├───CarViolation
+│   │   │   ├───CarViolationController
+│   │   │   ├───CarViolationPaymentWithWallet
+│   │   │   └───Drawers
+│   │   ├───DetailedPenaltyCard
+│   │   ├───FreeWayTolls
+│   │   │   ├───Drawers
+│   │   │   └───FreeWayTollsController
+│   │   ├───PaymentDrawer
+│   │   └───ViolationPaymentDrawer
+│   ├───PriceChartCard
+│   ├───PriceRow
+│   ├───profile
+│   ├───QrScanner
+│   ├───ReasonSelectWithPicker
+│   ├───ResultComponent
+│   ├───ResultPageWithChildren
+│   ├───Retry
+│   ├───retryFetch
+│   ├───RHFNewCheckbox
+│   ├───RialValue
+│   ├───RulesComponent
+│   ├───RulesRequlationBox
+│   ├───SelectionCities
+│   ├───SelectSource
+│   │   └───components
+│   ├───ServiceCard
+│   ├───ShareComponent
+│   ├───sheba
+│   │   ├───cardNumber
+│   │   └───deposit
+│   ├───ShebaListDrawer
+│   ├───simpleSwitch
+│   ├───SingleFee
+│   ├───Slidr
+│   ├───smartTransfer
+│   ├───SortAndFilterOptions
+│   ├───splashScreen
+│   ├───StatusPage
+│   │   └───components
+│   ├───SubCategory
+│   ├───SubjectCard
+│   ├───SummaryCard
+│   ├───Swich
+│   ├───tab
+│   ├───TabComponent
+│   ├───TermsSheet
+│   ├───toast
+│   ├───TowColorCircularProgress
+│   ├───transaction
+│   │   └───transactionResult
+│   ├───TransactionCard
+│   ├───TransactionReceipt
+│   ├───typography
+│   ├───UMService
+│   ├───UnDecidedDrawer
+│   ├───UserManagement
+│   │   ├───Cheque
+│   │   └───Deposit
+│   ├───WageInfoBox
+│   ├───wallet
+│   │   ├───ChangePassword
+│   │   ├───DrawerQr
+│   │   ├───Factor
+│   │   ├───ForgetPassword
+│   │   ├───NationalCodDrawer
+│   │   ├───OtpPasswordDrawer
+│   │   ├───PasswordOpration
+│   │   ├───RechargeWallet
+│   │   │   ├───Drawer
+│   │   │   │   ├───drawerTransferWallet
+│   │   │   │   └───PreFactor
+│   │   │   └───RechargeWallet
+│   │   ├───RecoveryModal
+│   │   ├───ShairFactor
+│   │   ├───WalletCard
+│   │   ├───walletStatus
+│   │   ├───walletTransaction
+│   │   └───walletTransfer
+│   ├───WarningBox
+│   ├───WarningModal
+│   └───ZoomButton
+├───constants
+├───Context
+├───css
+├───customHooks
+├───features
+│   └───counter
+├───globalSx
+├───guards
+├───libs
+├───newAssets
+│   ├───content
+│   ├───copper
+│   ├───icons
+│   └───images
+│       ├───investmentFund
+│       └───transactionResult
+├───pages
+│   ├───AboutUs
+│   ├───AllServicesNew
+│   ├───AllSubCatServices
+│   ├───ArbaeenCurrency
+│   │   ├───aplictionSelect
+│   │   │   └───components
+│   │   ├───ArbaeenInfo
+│   │   ├───confirmation
+│   │   ├───mainPage
+│   │   │   └───component
+│   │   ├───result
+│   │   ├───selectAmount
+│   │   │   └───components
+│   │   └───selectPlace
+│   ├───Authentication
+│   │   ├───GetCode
+│   │   ├───GetPhone
+│   │   └───TermsAndConditions
+│   ├───BankServices
+│   │   ├───BankServicesRouter
+│   │   ├───BankServicesSetting
+│   │   │   ├───ChangePassword
+│   │   │   ├───components
+│   │   │   ├───LoginHistory
+│   │   │   │   └───components
+│   │   │   └───Notification
+│   │   │       └───components
+│   │   ├───Card
+│   │   │   ├───CardIssuance
+│   │   │   ├───CardMain
+│   │   │   ├───CardOperations
+│   │   │   └───Initialcardissuance
+│   │   │       └───components
+│   │   ├───CreateCustomer
+│   │   │   ├───BranchInformation
+│   │   │   │   └───components
+│   │   │   ├───components
+│   │   │   ├───CreateSignature
+│   │   │   │   └───components
+│   │   │   ├───IdentityInformation
+│   │   │   │   └───components
+│   │   │   ├───LocationInformation
+│   │   │   │   └───components
+│   │   │   ├───PaymentMethodStep
+│   │   │   └───PlaceBirthInformation
+│   │   │       └───components
+│   │   ├───Deposit
+│   │   │   ├───Branch
+│   │   │   ├───Cities
+│   │   │   ├───DepositeSmsActivation
+│   │   │   ├───DepositMainPage
+│   │   │   ├───DepositStatementCard
+│   │   │   ├───DepositType
+│   │   │   │   ├───AbstractDeposit
+│   │   │   │   └───ModalContent
+│   │   │   ├───Payment
+│   │   │   ├───Provinces
+│   │   │   ├───Receipt
+│   │   │   ├───SmartTransfer
+│   │   │   └───WithDraw
+│   │   ├───Facilities
+│   │   │   ├───AddGuarantor
+│   │   │   ├───components
+│   │   │   │   ├───Alert
+│   │   │   │   ├───Button
+│   │   │   │   ├───ClientBankAccordion
+│   │   │   │   ├───ConstantHeader
+│   │   │   │   ├───EmphasisText
+│   │   │   │   ├───ExpandedOmidCard
+│   │   │   │   ├───FixedTitle
+│   │   │   │   ├───GuarantorStatus
+│   │   │   │   ├───InquiryMessage
+│   │   │   │   ├───LoanHolderDetailCard
+│   │   │   │   ├───LoanSlider
+│   │   │   │   ├───OmidCard
+│   │   │   │   ├───Payment
+│   │   │   │   ├───Stepper
+│   │   │   │   ├───Success
+│   │   │   │   └───WalletBalance
+│   │   │   ├───ComputeLoan
+│   │   │   ├───Confirmation
+│   │   │   ├───Contract
+│   │   │   │   ├───ContractNumberBox
+│   │   │   │   ├───Notice
+│   │   │   │   └───SignBox
+│   │   │   ├───Fee
+│   │   │   ├───Guarantor
+│   │   │   ├───Info
+│   │   │   ├───Inquiry
+│   │   │   ├───PromissoryNote
+│   │   │   │   ├───AppInstallationInstruction
+│   │   │   │   └───PromissoryNoteSpecificsCard
+│   │   │   ├───Review
+│   │   │   ├───Rules
+│   │   │   ├───Validation
+│   │   │   └───ValidationResult
+│   │   ├───ForgetPassword
+│   │   ├───Loan
+│   │   │   ├───components
+│   │   │   │   ├───AccountNumberSelectionDrawer
+│   │   │   │   ├───DescriptionBox
+│   │   │   │   └───FacilitiesSortOptions
+│   │   │   ├───Facilities
+│   │   │   │   ├───components
+│   │   │   │   └───NeginFacility
+│   │   │   │       └───components
+│   │   │   ├───FacilityListMain
+│   │   │   ├───guaranteeLoan
+│   │   │   │   └───components
+│   │   │   │       ├───GuaranteeLoanConfirm
+│   │   │   │       ├───GuaranteeLoanLoading
+│   │   │   │       ├───GuaranteeLoanMainPage
+│   │   │   │       │   └───components
+│   │   │   │       └───GuaranteeLoanPostalCode
+│   │   │   ├───LoanCalculation
+│   │   │   ├───LoanMain
+│   │   │   └───NeginLoan
+│   │   ├───NewForgetPassword
+│   │   │   └───components
+│   │   │       ├───NewForgetPasswordOtp
+│   │   │       └───NewForgetPasswordStep2
+│   │   ├───NewForgetUsername
+│   │   ├───NewRegister
+│   │   │   └───components
+│   │   │       ├───CreateUserSuccess
+│   │   │       ├───NewRegisterOtp
+│   │   │       └───NewRegisterStep2
+│   │   ├───PayWageOffEKYC
+│   │   ├───Register
+│   │   └───RegisterUM
+│   ├───BuyCredit
+│   │   ├───AddContact
+│   │   ├───pakages
+│   │   └───pertikan
+│   ├───BuyInternetPackage
+│   │   ├───AddContact
+│   │   └───pertikan
+│   ├───Car
+│   ├───CBC
+│   │   ├───AddNewCard
+│   │   ├───DistinationCard
+│   │   ├───Drawer
+│   │   ├───EditCard
+│   │   ├───Factor
+│   │   └───prefactor
+│   ├───ChangePassword
+│   ├───ChangePhoneNumber
+│   │   ├───Components
+│   │   ├───InvitationCode
+│   │   ├───NewPhoneNum
+│   │   ├───Onboarding
+│   │   ├───Payment
+│   │   ├───Result
+│   │   └───Styles
+│   ├───ChangeUsername
+│   ├───Charity
+│   │   ├───CharityAmount
+│   │   ├───CharityType
+│   │   ├───components
+│   │   ├───History
+│   │   ├───Main
+│   │   ├───Payment
+│   │   ├───result
+│   │   └───styles
+│   ├───Cheque
+│   │   ├───ChequeApproval
+│   │   │   └───Drawer
+│   │   ├───ChequeRegister
+│   │   │   └───Drawer
+│   │   ├───ChequeReturn
+│   │   │   └───Drawer
+│   │   ├───components
+│   │   └───MyCheque
+│   ├───ContactUs
+│   ├───Darik
+│   ├───DeactivateAccount
+│   ├───DiamondInstallment
+│   │   ├───components
+│   │   ├───constants
+│   │   ├───hooks
+│   │   ├───steps
+│   │   ├───styles
+│   │   └───utils
+│   ├───DiamondTrading
+│   │   ├───components
+│   │   ├───steps
+│   │   └───styles
+│   ├───DirectDebit
+│   │   ├───components
+│   │   └───steps
+│   ├───FacilityValidation
+│   │   ├───components
+│   │   ├───Drawers
+│   │   ├───steps
+│   │   └───styles
+│   ├───FinanceHub
+│   │   └───components
+│   ├───GiftCard
+│   │   └───components
+│   │       ├───elements
+│   │       ├───GiftCardAddressPostalCode
+│   │       ├───GiftCardAddressPostalCodes
+│   │       ├───GiftCardMainPage
+│   │       │   └───components
+│   │       ├───GiftCardReceiverInformation
+│   │       ├───GiftCardResultPage
+│   │       ├───GiftCardSelectAmountAndPackaging
+│   │       │   └───components
+│   │       ├───GiftCardSelectPaymentMethod
+│   │       ├───GiftCardSelectTemplate
+│   │       ├───GiftCardSelectTextCard
+│   │       └───GiftCardTermsAndConditions
+│   │           └───components
+│   ├───GiftToken
+│   │   └───components
+│   ├───IDV
+│   │   └───Ghabzino
+│   │       ├───BillActiveDirectDebitDetail
+│   │       ├───BillAddInquiry
+│   │       ├───BillInqueryDetail
+│   │       ├───BillInquiry
+│   │       ├───BillInquiryResult
+│   │       ├───BillPayment
+│   │       ├───Components
+│   │       └───DetailGhabzino
+│   ├───Investment
+│   ├───InvestmentFund
+│   │   └───components
+│   │       ├───InvestmentFundBuyAmountPage
+│   │       ├───InvestmentFundBuyInvestorPage
+│   │       ├───InvestmentFundBuyReviewPage
+│   │       ├───InvestmentFundCategoriesPage
+│   │       │   └───components
+│   │       ├───InvestmentFundDetailsPage
+│   │       │   └───components
+│   │       ├───InvestmentFundInfoPage
+│   │       ├───InvestmentFundListPage
+│   │       │   └───components
+│   │       ├───InvestmentFundReceiptPage
+│   │       ├───InvestmentFundSellPage
+│   │       ├───InvestmentFundSellReviewPage
+│   │       ├───InvestmentFundTransactionsPage
+│   │       │   └───components
+│   │       └───shared
+│   ├───InviteFriends
+│   │   └───components
+│   ├───Loadebles
+│   ├───Messages
+│   ├───MobileTransfer
+│   │   └───components
+│   ├───MutualFounds
+│   │   ├───AccountTurnover
+│   │   ├───BuyMutualScenario
+│   │   ├───FilterItems
+│   │   ├───FiltersOptions
+│   │   ├───MutualDashboard
+│   │   ├───MutualDetails
+│   │   ├───MutualGuide
+│   │   ├───MutualInformation
+│   │   ├───MutualList
+│   │   │   └───modal
+│   │   │       └───SejamOtp
+│   │   ├───MyInformation
+│   │   ├───MyProperty
+│   │   ├───OrderUnit
+│   │   ├───UnitCancellation
+│   │   └───UserRequest
+│   ├───NeginLoan
+│   ├───NewHome
+│   ├───NewLogin
+│   │   ├───components
+│   │   ├───Controller
+│   │   └───Styles
+│   ├───NewOpenDeposit
+│   │   ├───Component
+│   │   └───Module
+│   ├───NewPasswordServices
+│   │   └───components
+│   ├───NewSetting
+│   │   └───components
+│   ├───NewTransactionResult
+│   │   └───components
+│   ├───OnlineInvestment
+│   │   ├───CopperInvestment
+│   │   │   ├───components
+│   │   │   └───steps
+│   │   └───mainPage
+│   │       └───component
+│   ├───PasswordServices
+│   │   └───PouyaSecondPassword
+│   ├───Police
+│   ├───policeCounter
+│   │   ├───CarViolation
+│   │   ├───DrivingLicenseNegativePointInquiry
+│   │   ├───DrivingLicenseStatusInquiry
+│   │   │   └───CustomDrawer
+│   │   ├───FreeWayTolls
+│   │   ├───PassportStatusInquiry
+│   │   └───PlateNumbersInquiry
+│   ├───Profile
+│   ├───Simcard
+│   ├───SmsActivation
+│   │   └───components
+│   ├───Transaction
+│   ├───Transfer
+│   │   └───pages
+│   │       ├───TransferDepositAndAmountStep
+│   │       │   └───components
+│   │       │       ├───SelectDestination
+│   │       │       │   └───components
+│   │       │       ├───SelectSourceTransfer
+│   │       │       ├───TransactionCeiling
+│   │       │       │   └───components
+│   │       │       ├───TransferCard
+│   │       │       └───TransferDescription
+│   │       └───TransferMethodStep
+│   │           ├───components
+│   │           │   ├───ChangeTransferMethodButton
+│   │           │   ├───TransferDestinationCard
+│   │           │   │   └───components
+│   │           │   │       ├───TransferAmountInfo
+│   │           │   │       └───TransferDestinationInfo
+│   │           │   ├───TransferMethodCard
+│   │           │   └───TransferSourceCard
+│   │           └───customHooks
+│   ├───UserProfile
+│   │   ├───components
+│   │   └───styles
+│   └───Wallet
+├───Router
+├───stores
+├───Theme
+├───utils
+└───V2Model
