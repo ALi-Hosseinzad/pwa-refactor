@@ -6,6 +6,7 @@ import RetryRequest from "components/Retry/Retry";
 import { useEffect, useRef, useState } from "react";
 import useSharePurchaseStore from "@/stores/sharePurchase.store";
 import ContractBody from "../components/ContractBody";
+import SignatureGuideDrawer from "../components/SignatureGuideDrawer";
 import {
   getSharePurchaseContractApi,
   getSharePurchaseDownloadApi,
@@ -17,6 +18,7 @@ const SharePurchaseContract = () => {
   const { classes } = SharePurchaseStyle();
   const { requestId, setData } = useSharePurchaseStore();
   const [pinned, setPinned] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
   const scrollBox = useRef(null);
   const action = useRef(null);
   const { data, isPending, isError, refetch } = usePurchaseQuery(
@@ -41,7 +43,7 @@ const SharePurchaseContract = () => {
 
   const handleClick = () => {
     if (!data.signed) {
-      setData({ step: "signature" });
+      setGuideOpen(true);
       return;
     }
     const target = window.open("about:blank", "_blank");
@@ -86,6 +88,7 @@ const SharePurchaseContract = () => {
           </Box>
         </Box>
       </Box>
+      <SignatureGuideDrawer open={guideOpen} onClose={() => setGuideOpen(false)} />
     </>
   );
 };

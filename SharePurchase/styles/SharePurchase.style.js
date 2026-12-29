@@ -1,20 +1,23 @@
 import getDesignTokens from "@/Theme/theme";
 import cardBackground from "newAssets/icons/sharePurchaseBackground.svg";
 
-const ink = "#092A47";
+const ink = "#002341";
+const blue800 = "#092A47";
+const neutral700 = "#565656";
+const infoText = "#0564AA";
 const border = "1px solid #E3E3E4";
 const column = { display: "flex", flexDirection: "column" };
 const inline = { display: "flex", alignItems: "center", gap: "8px" };
 const row = { ...inline, justifyContent: "space-between" };
-const label = { fontSize: "14px", lineHeight: "24px" };
-const heading = { ...label, fontWeight: 700, color: ink };
+const label = { fontSize: "14px", lineHeight: "24px", fontWeight: 400 };
+const heading = { ...label, lineHeight: "20px", fontWeight: 700, color: blue800 };
 const small = { fontSize: "12px", lineHeight: "20px" };
 const panel = {
   ...column, ...label, border, gap: "16px", padding: "12px", borderRadius: "12px",
 };
 const statuses = {
   pending: { backgroundColor: "#FFF4CC", color: "#7A5B00" },
-  ready: { backgroundColor: "#E7F3FF", color: "#0564AA" },
+  ready: { backgroundColor: "#E7F3FF", color: infoText },
   signed: { backgroundColor: "#CEFFE3", color: "#0A6B3B" },
 };
 
@@ -22,8 +25,8 @@ const SharePurchaseStyle = () => {
   const { pallet } = getDesignTokens();
   const white = pallet.white;
   const sheet = {
-    ...column, gap: "20px", maxHeight: "85dvh", overflowY: "auto",
-    padding: "24px 16px calc(28px + env(safe-area-inset-bottom))",
+    ...column, gap: "16px", maxHeight: "85dvh", overflowY: "auto",
+    padding: "8px 16px calc(24px + env(safe-area-inset-bottom))",
     color: ink, boxSizing: "border-box",
   };
   const actionBar = {
@@ -39,7 +42,7 @@ const SharePurchaseStyle = () => {
     },
     content: {
       ...column, flex: 1, minHeight: 0, overflowY: "auto",
-      gap: "24px", padding: "24px 0", "& > *": { flexShrink: 0 },
+      gap: "12px", padding: "16px 0", "& > *": { flexShrink: 0 },
     },
     banner: {
       ...column, ...label, gap: "12px", padding: "16px", color: white,
@@ -61,10 +64,10 @@ const SharePurchaseStyle = () => {
       "&:focus-visible": { outline: "2px solid #0564AA", outlineOffset: "-2px" },
     },
     unit: { ...inline, marginInlineStart: "auto" },
-    muted: { color: "#565656" },
+    muted: { color: neutral700 },
     floating: {
       ...small, position: "absolute", top: "-11px", insetInlineStart: "10px",
-      paddingInline: "4px", color: "#565656", backgroundColor: white,
+      paddingInline: "4px", color: neutral700, backgroundColor: white,
     },
     options: { ...column, gap: "8px", minHeight: 0, overflowY: "auto" },
     option: {
@@ -82,27 +85,28 @@ const SharePurchaseStyle = () => {
     },
     balance: { paddingTop: "10px", borderTop: "1px solid #B8C8D4" },
     acceptance: {
-      ...inline, ...label, flexWrap: "wrap", gap: "4px", color: "#565656",
-      "& .MuiButton-root": { fontSize: "inherit", color: "#0564AA", padding: 0 },
+      ...inline, ...label, flexWrap: "wrap", gap: "4px", color: neutral700,
+      "& .MuiButton-root": { fontSize: "inherit", color: infoText, padding: 0 },
       "& .MuiCheckbox-root": { padding: "4px", color: ink },
     },
     highlight: {
       ...column, gap: "12px", padding: "12px", borderRadius: "8px", backgroundColor: "#F0F7FE",
     },
     badge: (status) => ({
-      ...small, padding: "2px 6px", borderRadius: "4px", ...statuses[status],
+      ...small, lineHeight: "16px", fontWeight: 400, padding: "2px 6px",
+      borderRadius: "4px", ...statuses[status],
     }),
     hint: { ...inline, ...small, color: "#3A556C" },
-    link: { ...small, color: "#0564AA", padding: 0 },
+    link: { ...small, color: infoText, padding: 0 },
     details: { ...panel, color: "#363636" },
-    paragraph: { ...label, whiteSpace: "pre-line", color: "#464646" },
-    rules: { ...label, overflowY: "auto", whiteSpace: "pre-line", color: "#464646" },
-    sheetTitle: { ...heading, fontSize: "16px", textAlign: "center" },
+    paragraph: { ...label, whiteSpace: "pre-line", color: neutral700 },
+    rules: { ...label, overflowY: "auto", whiteSpace: "pre-line", color: neutral700 },
+    sheetTitle: { ...heading, fontSize: "16px", lineHeight: "24px", textAlign: "center" },
     actions: {
       display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: "12px", width: "100%",
     },
     outline: {
-      ...heading, width: "100%", borderRadius: "12px", border: "1px solid " + ink,
+      ...heading, fontWeight: 500, color: ink, width: "100%", borderRadius: "12px", border: "1px solid " + ink,
       minHeight: "48px", backgroundColor: white,
     },
     intro: { ...sheet, minHeight: "min(700px, 85dvh)", alignItems: "center" },
@@ -125,7 +129,7 @@ const SharePurchaseStyle = () => {
       "& p": { whiteSpace: "pre-line" }, "& table": { width: "100%", tableLayout: "fixed" },
       "& td, & th": { border }, "& h1, & h2, & h3": heading,
     },
-    contractSubtitle: { ...label, color: "#0564AA", textAlign: "center", marginBlock: "8px 24px" },
+    contractSubtitle: { ...label, color: infoText, textAlign: "center", marginBlock: "8px 24px" },
     actionSpace: { minHeight: "calc(100px + env(safe-area-inset-bottom))", marginTop: "auto" },
     contractAction: { ...actionBar, marginX: 0, paddingInline: 0 },
     pinned: { ...actionBar, position: "absolute", bottom: 0, insetInline: 0, zIndex: 2 },

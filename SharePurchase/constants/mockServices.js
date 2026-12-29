@@ -108,7 +108,9 @@ export const getSharePurchaseContractApi = async ({ requestId }) => {
 
 export const postSharePurchaseSignatureApi = async ({ requestId }) => {
   requireRequest(requestId);
-  if (!mockScenario.signatureConfirmed) return response({ confirmed: false });
+  if (!mockScenario.signatureConfirmed) {
+    return response({ confirmed: false, warning: "امضای قرارداد هنوز تأیید نشده است." });
+  }
   request = { ...request, status: "signed", signedAt: "1405/12/15" };
   receipt = { ...request, id: request.id + "-signed", type: "signature", success: true };
   return response({ confirmed: true, receiptId: receipt.id });

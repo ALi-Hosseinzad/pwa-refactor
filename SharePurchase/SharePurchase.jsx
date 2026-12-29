@@ -5,7 +5,6 @@ import OnboardingDrawer from "./components/OnboardingDrawer";
 import SharePurchaseHome from "./steps/SharePurchaseHome";
 import SharePurchaseDetails from "./steps/SharePurchaseDetails";
 import SharePurchaseContract from "./steps/SharePurchaseContract";
-import SharePurchaseSignature from "./steps/SharePurchaseSignature";
 import SharePurchaseReceipt from "./steps/SharePurchaseReceipt";
 
 const SharePurchase = () => {
@@ -28,7 +27,6 @@ const SharePurchase = () => {
       )}
       {step === "details" && <SharePurchaseDetails />}
       {step === "contract" && <SharePurchaseContract />}
-      {step === "signature" && <SharePurchaseSignature />}
       {step === "receipt" && <SharePurchaseReceipt />}
 
       <OnboardingDrawer open={onboardingOpen} onClose={closeOnboarding} />
