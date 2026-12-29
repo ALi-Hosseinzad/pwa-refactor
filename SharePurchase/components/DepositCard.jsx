@@ -10,7 +10,7 @@ const DepositCard = ({ deposit }) => {
     <Box sx={classes.deposit}>
       <Typography sx={classes.label}>سپرده پرداخت سهم نقدی:</Typography>
       <Box sx={classes.inline}>
-        <img src={bankIcon} alt="" width="32" height="32" />
+        <img src={bankIcon} alt="" width="40" height="40" />
         <Box>
           <b dir="ltr">{persian(deposit.number)}</b>
           <Typography sx={classes.small}>{deposit.name}</Typography>

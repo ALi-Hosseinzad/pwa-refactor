@@ -5,7 +5,7 @@ import CustomDrawer from "components/Drawer/Drawer";
 import PropTypes from "prop-types";
 import { useState } from "react";
 import SharePurchaseStyle from "../styles/SharePurchase.style";
-import { price } from "../utils/helperFunctions";
+import { formatAmount, price } from "../utils/helperFunctions";
 
 const AmountSelector = ({ plans, value, onChange }) => {
   const { classes } = SharePurchaseStyle();
@@ -23,7 +23,7 @@ const AmountSelector = ({ plans, value, onChange }) => {
         <Box component="span" sx={value ? classes.floating : classes.muted}>
           {value ? "انتخاب مبلغ" : "پیشنهادهای مبلغ"}
         </Box>
-        {value && <b>{price(value).replace(" ریال", "")}</b>}
+        {value && <b>{formatAmount(value)}</b>}
         <Box sx={classes.unit}>ریال <KeyboardArrowDownRoundedIcon /></Box>
       </ButtonBase>
       <CustomDrawer open={open} close={close} wrapperStyle={{ height: "auto" }}>

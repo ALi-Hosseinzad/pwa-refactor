@@ -14,7 +14,7 @@ const PurchaseCard = ({ home }) => {
     <Box sx={classes.banner}>
       <Box sx={classes.row}>
         <Box sx={classes.inline}>
-          <img src={logo} alt="" width="44" height="44" />
+          <img src={logo} alt="" width="48" height="48" />
           خرید اقساطی سهام وامید
         </Box>
         <Button sx={classes.infoButton} onClick={() => setData({ step: "details" })}>
@@ -30,11 +30,11 @@ const PurchaseCard = ({ home }) => {
         <>
           <Box sx={classes.limits}>
             <Box sx={classes.row}>سقف مجاز شما <b>{price(home.maxAmount)}</b></Box>
-            <Box sx={classes.row}>سهم نقدی شما (پیش پرداخت) <b>{price(home.maxCash)}</b></Box>
+            <Box sx={classes.row}>سهم نقدی شما (۱۰٪ پیش‌پرداخت) <b>{price(home.maxCash)}</b></Box>
           </Box>
           <Box sx={[classes.inline, classes.small]}>
             <InfoOutlinedIcon fontSize="small" />
-            تنها با پرداخت سهم نقدی و تأمین باقیمانده از اقساط کسر از حقوق، شما سهام‌دار می‌شوید.
+            ۹۰٪ باقی‌مانده مبلغ خرید را بانک پرداخت می‌کند و اقساط آن از حقوق شما کسر می‌شود.
           </Box>
         </>
       )}

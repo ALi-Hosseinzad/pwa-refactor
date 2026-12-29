@@ -14,7 +14,7 @@ const useSharePurchaseStore = createAppStore({
   initialState,
   actions: (set) => ({
     setData: (data) => set(data),
-    goHome: () => set({ ...initialState, step: "home" }),
+    goHome: () => set({ step: "home", requestId: null, receiptId: null }),
     resetData: () => set(initialState),
   }),
 });
