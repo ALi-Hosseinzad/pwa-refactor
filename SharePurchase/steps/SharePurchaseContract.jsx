@@ -3,7 +3,8 @@ import { useMutation } from "@tanstack/react-query";
 import PrimaryButton from "components/Buttons/PrimaryButton";
 import HeaderBar from "components/headerBar/HeaderBar";
 import RetryRequest from "components/Retry/Retry";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import BottomActionCard from "@/components/BottomActions/BottomActionCard";
 import useSharePurchaseStore from "@/stores/sharePurchase.store";
 import ContractBody from "../components/ContractBody";
 import SignatureGuideDrawer from "../components/SignatureGuideDrawer";
@@ -17,10 +18,7 @@ import SharePurchaseStyle from "../styles/SharePurchase.style";
 const SharePurchaseContract = () => {
   const { classes } = SharePurchaseStyle();
   const { requestId, setData } = useSharePurchaseStore();
-  const [pinned, setPinned] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
-  const scrollBox = useRef(null);
-  const action = useRef(null);
   const { data, isPending, isError, refetch } = usePurchaseQuery(
     ["contract", requestId],
     () => getSharePurchaseContractApi({ requestId }),
@@ -28,18 +26,6 @@ const SharePurchaseContract = () => {
   const { mutate: download, isPending: downloading } = useMutation({
     mutationFn: getSharePurchaseDownloadApi,
   });
-
-  useEffect(() => {
-    if (!data || !action.current || pinned) return undefined;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setPinned(true);
-        observer.disconnect();
-      }
-    }, { root: scrollBox.current });
-    observer.observe(action.current);
-    return () => observer.disconnect();
-  }, [data, pinned]);
 
   const handleClick = () => {
     if (!data.signed) {
@@ -66,29 +52,37 @@ const SharePurchaseContract = () => {
   };
 
   const back = () => setData({ step: "home" });
-  if (isError || !data) {
-    return <RetryRequest isPending={isPending} isError={isError} onRetry={refetch} onBack={back} />;
-  }
-
   return (
     <>
       <HeaderBar title="قرارداد اعتبار سهام وامید" onClickRightIcon={back} />
-      <Box sx={classes.container}>
-        <Box ref={scrollBox} sx={classes.content}>
-          <ContractBody content={data.content} />
-          <Box sx={classes.actionSpace}>
-            <Box ref={action} sx={pinned ? classes.pinned : classes.contractAction}>
+      {isPending || isError || !data ? (
+        <RetryRequest
+          isPending={isPending}
+          isError={isError || (!isPending && !data)}
+          onRetry={refetch}
+          onBack={back}
+        />
+      ) : (
+        <>
+          <Box sx={classes.container}>
+            <Box sx={classes.content}>
+              <ContractBody content={data.content} />
+            </Box>
+            <BottomActionCard>
               <PrimaryButton
+                sx={{ marginBottom: 0 }}
                 fullWidth
                 loading={downloading}
-                titleButton={data.signed ? "دانلود قرارداد" : "پذیرش و امضای قرارداد"}
+                titleButton={
+                  data.signed ? "دانلود قرارداد" : "پذیرش و امضای قرارداد"
+                }
                 onPrimaryClick={handleClick}
               />
-            </Box>
+            </BottomActionCard>
           </Box>
-        </Box>
-      </Box>
-      <SignatureGuideDrawer open={guideOpen} onClose={() => setGuideOpen(false)} />
+          <SignatureGuideDrawer open={guideOpen} onClose={() => setGuideOpen(false)} />
+        </>
+      )}
     </>
   );
 };

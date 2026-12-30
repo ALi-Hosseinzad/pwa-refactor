@@ -1,9 +1,10 @@
-import { Box, Button, Typography } from "@mui/material";
-import PrimaryButton from "components/Buttons/PrimaryButton";
+import { Box, Typography } from "@mui/material";
+import PrimaryButton from "@/components/Buttons/PrimaryButton";
+import TwinInlineButton from "components/Buttons/TwinInlineButton";
 import CustomDrawer from "components/Drawer/Drawer";
 import PropTypes from "prop-types";
 import { useState } from "react";
-import investment from "newAssets/icons/sharePurchaseIntro.svg";
+import investment from "newAssets/icons/sharePurchaseIntroPeriod.svg";
 import period from "newAssets/icons/sharePurchaseIntroPeriod.svg";
 import payment from "newAssets/icons/sharePurchaseIntroPayment.svg";
 import SharePurchaseStyle from "../styles/SharePurchase.style";
@@ -34,15 +35,23 @@ const OnboardingDrawer = ({ open, onClose }) => {
             </Box>
           ))}
         </Box>
-        <Box sx={current ? classes.actions : { width: "100%" }}>
-          {current > 0 && (
-            <Button sx={classes.outline} onClick={() => setCurrent(current - 1)}>قبلی</Button>
+        <Box sx={{ width: "100%" }}>
+          {current > 0 ? (
+            <TwinInlineButton
+              titleButton={last ? "متوجه شدم" : "بعدی"}
+              titleButtonSecondary="قبلی"
+              onPrimaryClick={last ? close : () => setCurrent(current + 1)}
+              onSecondaryClick={() => setCurrent(current - 1)}
+              showSecondary={current > 0}
+            />
+          ) : (
+            <PrimaryButton
+              sx={{ marginBottom: 0 }}
+              fullWidth
+              titleButton="بعدی"
+              onPrimaryClick={() => setCurrent(current + 1)}
+            />
           )}
-          <PrimaryButton
-            fullWidth
-            titleButton={last ? "متوجه شدم" : "بعدی"}
-            onPrimaryClick={last ? close : () => setCurrent(current + 1)}
-          />
         </Box>
       </Box>
     </CustomDrawer>
