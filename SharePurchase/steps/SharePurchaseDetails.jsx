@@ -10,7 +10,7 @@ const SharePurchaseDetails = () => {
   return (
     <>
       <HeaderBar title="توضیحات" onClickRightIcon={() => setData({ step: "home" })} />
-      <Box sx={classes.container}>
+      <Box>
         <Box sx={classes.content}>
           <Box sx={classes.row}>
             <Typography sx={classes.heading}>قوانین و مقررات سهام وامید</Typography>

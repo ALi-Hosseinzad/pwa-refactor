@@ -1,6 +1,6 @@
-import { Box, Button, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { useMutation } from "@tanstack/react-query";
-import PrimaryButton from "components/Buttons/PrimaryButton";
+import TwinInlineButton from "components/Buttons/TwinInlineButton";
 import CustomDrawer from "components/Drawer/Drawer";
 import PropTypes from "prop-types";
 import useSharePurchaseStore from "@/stores/sharePurchase.store";
@@ -43,22 +43,16 @@ const SignatureGuideDrawer = ({ open, onClose }) => {
           در غیر این صورت، از طریق اپلیکیشن اندروید یا iOS امیدبانک قرارداد خود را امضا کنید.
           <br />پس از امضا، می‌توانید ادامه فرایند را از امیدبانک دنبال کنید.
         </Typography>
-        <Box sx={classes.actions}>
-          <PrimaryButton
-            fullWidth
-            loading={isPending}
-            titleButton="امضا کرده‌ام"
-            onPrimaryClick={() => mutate({ requestId })}
-          />
-          <Button
-            sx={classes.outline}
-            href={OMID_BANK_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            دانلود امیدبانک
-          </Button>
-        </Box>
+        <TwinInlineButton
+          titleButton="امضا کرده‌ام"
+          titleButtonSecondary="دانلود امیدبانک"
+          loading={isPending}
+          onPrimaryClick={() => {
+            if (!isPending) mutate({ requestId });
+          }}
+          onSecondaryClick={() => window.open(OMID_BANK_URL, "_blank", "noopener,noreferrer")}
+          showSecondary
+        />
       </Box>
     </CustomDrawer>
   );
